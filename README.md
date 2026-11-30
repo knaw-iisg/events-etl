@@ -5,8 +5,8 @@ Scrapes IISG's events pages ([current](https://iisg.amsterdam/en/events),
 conforming to the [NDE Schema.org Application Profile](https://docs.nde.nl/schema-profile/)
 (SCHEMA-AP-NDE) -- same pattern as the sibling
 [biblio-etl](https://github.com/knaw-iisg/biblio-etl),
-[archive-etl](https://github.com/knaw-iisg/archive-etl),
-[findingaid-etl](https://github.com/knaw-iisg/findingaid-etl) and
+[archive-marc-etl](https://github.com/knaw-iisg/archive-marc-etl),
+[archive-etl](https://github.com/knaw-iisg/archive-etl) and
 [authorities-etl](https://github.com/knaw-iisg/authorities-etl) repos, except
 the source here is scraped HTML rather than MARC/OAI-PMH or EAD.
 
