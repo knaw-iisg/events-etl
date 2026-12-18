@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!pyproject.toml
+!events_etl/
+!events_etl/**
+!static/
+!static/events/
+!static/events/sourceData/
+!static/events/sourceData/**
+!tests/
+!tests/**
+**/__pycache__
+**/*.pyc
+.env
+.env.*

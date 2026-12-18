@@ -7,12 +7,14 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import XSD
 
 from events_etl.parse import parse_event_page
 from events_etl.pipeline import process_event
 
 SDO = Namespace("https://schema.org/")
+# A plain Namespace, not rdflib.namespace.XSD: pytest probes module-level
+# names for mock attributes, and the closed XSD namespace warns on those.
+XSD = Namespace("http://www.w3.org/2001/XMLSchema#")
 
 
 def _page(*, title="Test Event", date_field="", practical="", summary="A test event.") -> str:
