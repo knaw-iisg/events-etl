@@ -96,8 +96,10 @@ The `Dockerfile` builds a test stage (runs the test suite offline) and a runtime
 ```bash
 docker build --target runtime -t events-etl .
 docker run --rm --read-only --tmpfs /tmp --tmpfs /work/output:uid=10001,gid=0 events-etl \
-  --source web --out /work/output/data.nt
+  --source web --out /work/output/data.nt --manifest /work/output/completion.json
 ```
+
+`--manifest` writes a small JSON completion manifest after a successful run. Its `"complete"` is true only for a full `--source web` crawl that reached the last archive page, without `--limit` or `--slug`, and found at least one event. Airflow uses it to tell a full export from a partial one. A failed crawl leaves no manifest.
 
 `tests/container_smoke.py` runs the fixture CLI inside the image and checks its N-Triples output.
 
