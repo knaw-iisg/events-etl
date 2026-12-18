@@ -1,8 +1,8 @@
 **
 !Dockerfile
 !pyproject.toml
-!events_etl/
-!events_etl/**
+!website_etl/
+!website_etl/**
 !static/
 !static/events/
 !static/events/sourceData/

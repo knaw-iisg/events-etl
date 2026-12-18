@@ -8,8 +8,8 @@ from datetime import datetime, timezone
 
 from rdflib import Graph, Namespace, URIRef
 
-from events_etl.parse import parse_event_page
-from events_etl.pipeline import process_event
+from website_etl.parse import parse_event_page
+from website_etl.pipeline import process_event
 
 SDO = Namespace("https://schema.org/")
 # A plain Namespace, not rdflib.namespace.XSD: pytest probes module-level
@@ -87,7 +87,7 @@ def test_nde_ap_dataset_link_and_typed_sd_date_published():
     g = Graph()
     item = process_event(record, g)
 
-    assert (item, SDO.isPartOf, URIRef("https://iisg.amsterdam/id/dataset/events")) in g
+    assert (item, SDO.isPartOf, URIRef("https://iisg.amsterdam/id/dataset/website")) in g
     dates = list(g.objects(item, SDO.sdDatePublished))
     assert dates
     assert dates[0].datatype == XSD.dateTime
@@ -100,7 +100,7 @@ def test_dataset_description_has_bilingual_names():
     g = Graph()
     process_event(record, g)
 
-    dataset = URIRef("https://iisg.amsterdam/id/dataset/events")
+    dataset = URIRef("https://iisg.amsterdam/id/dataset/website")
     names = {(str(o), o.language) for o in g.objects(dataset, SDO.name)}
-    assert ("IISH Events", "en") in names
-    assert ("IISG Evenementen", "nl") in names
+    assert ("IISH Website", "en") in names
+    assert ("IISG Website", "nl") in names

@@ -1,6 +1,11 @@
-# events-etl
+# website-etl
 
-Scrapes IISG's events pages ([current](https://iisg.amsterdam/en/events),
+Scrapes pages of the IISG website and maps them to RDF. It covers the events pages
+for now; other parts of the site are meant to follow, in the same dataset
+(`https://iisg.amsterdam/id/dataset/website`, graph
+`https://iisg.amsterdam/graph/website`).
+
+Today it scrapes IISG's events pages ([current](https://iisg.amsterdam/en/events),
 [archive](https://iisg.amsterdam/en/events/archive)) and maps them to RDF,
 conforming to the [NDE Schema.org Application Profile](https://docs.nde.nl/schema-profile/)
 (SCHEMA-AP-NDE) -- same pattern as the sibling
@@ -77,16 +82,16 @@ python -m venv .venv
 
 ```bash
 # Sample pages under static/events/sourceData/:
-python -m events_etl.cli --source fixtures --out events.ttl
+python -m website_etl.cli --source fixtures --out events.ttl
 
 # Live crawl (current + full paginated archive, ~170 events, a few seconds):
-python -m events_etl.cli --source web --out events.ttl
+python -m website_etl.cli --source web --out events.ttl
 
 # One event only, by URL slug:
-python -m events_etl.cli --source web --slug documentary-slaves-empire
+python -m website_etl.cli --source web --slug documentary-slaves-empire
 
 # N-Triples instead of Turtle (chosen by the .nt suffix, or with --format nt):
-python -m events_etl.cli --source web --out data.nt
+python -m website_etl.cli --source web --out data.nt
 ```
 
 ## Container
@@ -94,8 +99,8 @@ python -m events_etl.cli --source web --out data.nt
 The `Dockerfile` builds a test stage (runs the test suite offline) and a runtime stage whose entry point is the CLI. The runtime image runs as a non-root user on a read-only filesystem and writes to `/work/output`, as LDMAX's Airflow expects:
 
 ```bash
-docker build --target runtime -t events-etl .
-docker run --rm --read-only --tmpfs /tmp --tmpfs /work/output:uid=10001,gid=0 events-etl \
+docker build --target runtime -t website-etl .
+docker run --rm --read-only --tmpfs /tmp --tmpfs /work/output:uid=10001,gid=0 website-etl \
   --source web --out /work/output/data.nt --manifest /work/output/completion.json
 ```
 
@@ -105,7 +110,7 @@ docker run --rm --read-only --tmpfs /tmp --tmpfs /work/output:uid=10001,gid=0 ev
 
 ## Releases
 
-`.github/workflows/docker.yml` builds and tests the image for linux/amd64 and linux/arm64 on pull requests, `ldmax/**` pushes and manual runs, and runs `tests/container_smoke.py` offline under UID 10001 and UID 50000 (Airflow's). Only a pushed `vMAJOR.MINOR.PATCH` tag on a commit that is already on `main` publishes. It then pushes one multi-arch image to `ghcr.io/knaw-iisg/events-etl` with the version and `sha-<commit>` tags, refuses to overwrite an existing tag, pulls and tests the published image on both architectures, and only then moves `latest`. LDMAX's Airflow follows `latest`.
+`.github/workflows/docker.yml` builds and tests the image for linux/amd64 and linux/arm64 on pull requests, `ldmax/**` pushes and manual runs, and runs `tests/container_smoke.py` offline under UID 10001 and UID 50000 (Airflow's). Only a pushed `vMAJOR.MINOR.PATCH` tag on a commit that is already on `main` publishes. It then pushes one multi-arch image to `ghcr.io/knaw-iisg/website-etl` with the version and `sha-<commit>` tags, refuses to overwrite an existing tag, pulls and tests the published image on both architectures, and only then moves `latest`. LDMAX's Airflow follows `latest`.
 
 Merging and tagging are separate steps. Check existing tags before choosing a version.
 

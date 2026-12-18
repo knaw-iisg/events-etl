@@ -23,7 +23,7 @@ LEXVO_ISO639_3 = Namespace("http://lexvo.org/id/iso639-3/")
 
 SITE_BASE = "https://iisg.amsterdam"
 
-DEFAULT_GRAPH = "https://iisg.amsterdam/graph/events"
+DEFAULT_GRAPH = "https://iisg.amsterdam/graph/website"
 
 # All namespaces, used for Turtle serialization prefixes.
 NAMESPACE_BINDINGS = {

@@ -1,7 +1,7 @@
 [project]
-name = "events-etl"
-version = "0.1.0"
-description = "IISG events ETL: iisg.amsterdam/events HTML -> NDE Schema.org AP compliant RDF"
+name = "website-etl"
+version = "0.2.0"
+description = "IISG website ETL: iisg.amsterdam pages (currently events) -> NDE Schema.org AP compliant RDF"
 requires-python = ">=3.10"
 dependencies = [
     "rdflib>=7.0",
@@ -18,4 +18,4 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["events_etl*"]
+include = ["website_etl*"]
