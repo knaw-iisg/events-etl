@@ -57,8 +57,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--slug", help="Only process the event whose URL slug matches this")
     parser.add_argument("--limit", type=int, help="Stop after this many events")
     parser.add_argument("--delay", type=float, default=0.5, help="Seconds between requests in --source web (default: 0.5)")
-    parser.add_argument("--out", type=Path, help="Output Turtle file (stdout if omitted)")
+    parser.add_argument("--out", type=Path, help="Output file (stdout if omitted)")
+    parser.add_argument("--format", choices=["turtle", "nt"],
+                        help="Output format (default: nt for an --out path ending in .nt, else turtle)")
     args = parser.parse_args(argv)
+
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be positive")
+    if args.delay < 0:
+        parser.error("--delay must not be negative")
+    fmt = args.format or ("nt" if args.out and args.out.suffix == ".nt" else "turtle")
 
     harvested_at = datetime.now(timezone.utc)
 
@@ -67,17 +75,17 @@ def main(argv: list[str] | None = None) -> int:
     else:
         records = _iter_web_records(args.slug, args.delay, harvested_at)
 
-    if args.limit:
+    if args.limit is not None:
         records = itertools.islice(records, args.limit)
 
     g = build_graph(records)
 
-    turtle = g.serialize(format="turtle")
+    data = g.serialize(format=fmt)
     if args.out:
-        args.out.write_text(turtle, encoding="utf-8")
+        args.out.write_text(data, encoding="utf-8")
         print(f"Wrote {len(g)} triples to {args.out}", file=sys.stderr)
     else:
-        print(turtle)
+        print(data)
 
     return 0
 

@@ -84,7 +84,22 @@ python -m events_etl.cli --source web --out events.ttl
 
 # One event only, by URL slug:
 python -m events_etl.cli --source web --slug documentary-slaves-empire
+
+# N-Triples instead of Turtle (chosen by the .nt suffix, or with --format nt):
+python -m events_etl.cli --source web --out data.nt
 ```
+
+## Container
+
+The `Dockerfile` builds a test stage (runs the test suite offline) and a runtime stage whose entry point is the CLI. The runtime image runs as a non-root user on a read-only filesystem and writes to `/work/output`, as LDMAX's Airflow expects:
+
+```bash
+docker build --target runtime -t events-etl .
+docker run --rm --read-only --tmpfs /tmp --tmpfs /work/output:uid=10001,gid=0 events-etl \
+  --source web --out /work/output/data.nt
+```
+
+`tests/container_smoke.py` runs the fixture CLI inside the image and checks its N-Triples output.
 
 ## Test
 
