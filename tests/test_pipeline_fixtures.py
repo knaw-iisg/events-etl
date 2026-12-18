@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef
 
-from events_etl.fixtures import load_fixture
-from events_etl.parse import parse_event_page
-from events_etl.pipeline import process_event
+from website_etl.fixtures import load_fixture
+from website_etl.parse import parse_event_page
+from website_etl.pipeline import process_event
 
 FIXTURES_DIR = Path(__file__).resolve().parent.parent / "static" / "events" / "sourceData"
 SDO = Namespace("https://schema.org/")

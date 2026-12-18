@@ -14,7 +14,7 @@ from .prefixes import SITE_BASE
 CURRENT_URL = f"{SITE_BASE}/en/events"
 ARCHIVE_URL = f"{SITE_BASE}/en/events/archive"
 
-USER_AGENT = "events-etl/0.1 (+https://github.com/knaw-iisg/events-etl)"
+USER_AGENT = "website-etl/0.2 (+https://github.com/knaw-iisg/website-etl)"
 
 _MAX_RETRIES = 5
 _RETRY_BACKOFF_SECONDS = 3

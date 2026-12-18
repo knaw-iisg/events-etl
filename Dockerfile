@@ -1,7 +1,7 @@
 FROM python:3.12-slim AS base
 
 ARG VCS_REF=local
-ARG SOURCE_URL=https://github.com/knaw-iisg/events-etl
+ARG SOURCE_URL=https://github.com/knaw-iisg/website-etl
 LABEL org.opencontainers.image.source=$SOURCE_URL
 LABEL org.opencontainers.image.revision=$VCS_REF
 
@@ -10,7 +10,7 @@ ENV PYTHONUNBUFFERED=1 \
     HOME=/tmp
 WORKDIR /app
 COPY pyproject.toml ./
-COPY events_etl ./events_etl
+COPY website_etl ./website_etl
 # Preserve the CLI's source-relative fixture lookup.
 COPY static/events/sourceData/ ./static/events/sourceData/
 RUN python -m pip install --no-cache-dir -e . \
@@ -26,5 +26,5 @@ RUN --network=none python -m pytest -q -p no:cacheprovider
 FROM base AS runtime
 COPY tests/container_smoke.py /app/container_smoke.py
 USER 10001:0
-ENTRYPOINT ["python", "-m", "events_etl.cli"]
+ENTRYPOINT ["python", "-m", "website_etl.cli"]
 CMD ["--help"]

@@ -9,8 +9,8 @@ import pytest
 from rdflib import Graph
 from rdflib.compare import isomorphic
 
-from events_etl.cli import FIXTURES_DIR, main
-from events_etl.fixtures import load_fixture
+from website_etl.cli import FIXTURES_DIR, main
+from website_etl.fixtures import load_fixture
 
 
 def _parse(path: Path, fmt: str) -> Graph:
@@ -23,7 +23,7 @@ FIXED_NOW = datetime(2026, 1, 1, tzinfo=timezone.utc)
 def test_nt_suffix_writes_ntriples_isomorphic_to_turtle(tmp_path):
     ttl, nt = tmp_path / "data.ttl", tmp_path / "data.nt"
     # Both runs need the same harvest time: it ends up in sdDatePublished.
-    with patch("events_etl.cli.datetime") as clock:
+    with patch("website_etl.cli.datetime") as clock:
         clock.now.return_value = FIXED_NOW
         assert main(["--source", "fixtures", "--out", str(ttl)]) == 0
         assert main(["--source", "fixtures", "--out", str(nt)]) == 0
@@ -65,8 +65,8 @@ def _fake_site(monkeypatch, *, fail=False, empty=False):
         if fail:
             raise ConnectionError("archive page 3 unreachable")
 
-    monkeypatch.setattr("events_etl.cli.harvest.iter_event_listing_entries", listing)
-    monkeypatch.setattr("events_etl.cli.harvest.fetch_event_html", lambda url, **_: pages[url]["html"])
+    monkeypatch.setattr("website_etl.cli.harvest.iter_event_listing_entries", listing)
+    monkeypatch.setattr("website_etl.cli.harvest.fetch_event_html", lambda url, **_: pages[url]["html"])
     return pages
 
 

@@ -7,7 +7,7 @@ requirements used here: persistent URI (events are minted at
 (handled directly in ``pipeline.py``, tagged "en" since only the site's
 English pages are scraped), and ``sdo:sdDatePublished``.
 
-What this deliberately does *not* do: register the Events dataset in the NDE
+What this deliberately does *not* do: register the website dataset in the NDE
 Dataset Register. That needs a license IRI, catalog IRI and access-rights
 statement that aren't derivable from the scraped pages -- see the
 ``# TODO(IISG)`` marker below, same open question as the sibling repos'
@@ -24,18 +24,19 @@ from rdflib.namespace import XSD
 
 from .prefixes import DATASET, SDO
 
-DATASET_IRI = DATASET["events"]
+DATASET_IRI = DATASET["website"]
 
 
 def _emit_dataset_description(g: Graph) -> None:
     if (DATASET_IRI, RDF.type, SDO.Dataset) in g:
         return
     g.add((DATASET_IRI, RDF.type, SDO.Dataset))
-    g.add((DATASET_IRI, SDO.name, Literal("IISG Evenementen", lang="nl")))
-    g.add((DATASET_IRI, SDO.name, Literal("IISH Events", lang="en")))
+    g.add((DATASET_IRI, SDO.name, Literal("IISG Website", lang="nl")))
+    g.add((DATASET_IRI, SDO.name, Literal("IISH Website", lang="en")))
     g.add((DATASET_IRI, SDO.description, Literal(
-        "Aankondigingen en archief van evenementen van het Internationaal "
-        "Instituut voor Sociale Geschiedenis (IISG).", lang="nl",
+        "Inhoud van de website van het Internationaal Instituut voor Sociale "
+        "Geschiedenis (IISG); op dit moment de aankondigingen en het archief "
+        "van evenementen.", lang="nl",
     )))
     # TODO(IISG): sdo:license (a license IRI), sdo:includedInDataCatalog (the
     # NDE Dataset Register catalog IRI this dataset is registered under) and

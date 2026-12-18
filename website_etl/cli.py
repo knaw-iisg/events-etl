@@ -1,4 +1,4 @@
-"""Command-line entry point: ``python -m events_etl.cli``."""
+"""Command-line entry point: ``python -m website_etl.cli``."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def _write_manifest(path: Path, args, stats: dict, triples: int) -> None:
         "event_count": stats.get("event_count", 0),
         "triples": triples,
         "limited": limited,
-        "guard": "events-etl-web-v1",
+        "guard": "website-etl-web-v1",
     }
     path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
@@ -78,7 +78,7 @@ def build_graph(records) -> Graph:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="IISG events ETL")
+    parser = argparse.ArgumentParser(description="IISG website ETL")
     parser.add_argument("--source", choices=["fixtures", "web"], default="fixtures")
     parser.add_argument("--slug", help="Only process the event whose URL slug matches this")
     parser.add_argument("--limit", type=int, help="Stop after this many events")

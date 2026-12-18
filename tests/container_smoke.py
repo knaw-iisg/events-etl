@@ -6,10 +6,10 @@ from pathlib import Path
 
 from rdflib import Graph
 
-from events_etl.nde_ap import DATASET_IRI
+from website_etl.nde_ap import DATASET_IRI
 
 out, manifest = Path("/work/output/data.nt"), Path("/work/output/completion.json")
-subprocess.run([sys.executable, "-m", "events_etl.cli", "--source", "fixtures", "--out", str(out),
+subprocess.run([sys.executable, "-m", "website_etl.cli", "--source", "fixtures", "--out", str(out),
                 "--manifest", str(manifest)], check=True)
 g = Graph().parse(out, format="nt")
 assert len(g) > 0
